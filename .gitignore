@@ -39,3 +39,18 @@ src/frontend/.vite/
 .vscode/
 public_backup/
 temp-setup/
+
+# Secrets and environment configuration
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+**/!.env.example
+
+# Databases and local user data
+*.sqlite
+*.sqlite3
+*.db
+backend/uploads/
+backend/uploaded_shipments.csv

@@ -12,6 +12,7 @@ The app runs in local demo mode by default. Demo mode uses `backend/ndr_events.e
 
 Start the backend in one PowerShell terminal:
 
+
 ```powershell
 Set-Location .\backend
 .\venv\Scripts\python.exe app.py
