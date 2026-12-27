@@ -1,0 +1,48 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    environment:
+      SHIPSAARTHI_SECRET_KEY: ${SHIPSAARTHI_SECRET_KEY:?Set SHIPSAARTHI_SECRET_KEY in .env}
+      SHIPSAARTHI_REQUIRE_SECRET_KEY: "true"
+      SHIPSAARTHI_COOKIE_SECURE: ${SHIPSAARTHI_COOKIE_SECURE:-true}
+      SHIPSAARTHI_TMS_MODE: ${SHIPSAARTHI_TMS_MODE:-demo}
+      SHIPSAARTHI_TMS_URL: ${SHIPSAARTHI_TMS_URL:-https://d2fx6o52qv8n2b.cloudfront.net}
+      TMS_API_KEY: ${TMS_API_KEY:-}
+      SHIPSAARTHI_MESSAGING_MODE: ${SHIPSAARTHI_MESSAGING_MODE:-simulation}
+      SHIPSAARTHI_PUBLIC_BASE_URL: ${SHIPSAARTHI_PUBLIC_BASE_URL:-}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+      TWILIO_FROM_NUMBER: ${TWILIO_FROM_NUMBER:-}
+      TWILIO_MESSAGING_SERVICE_SID: ${TWILIO_MESSAGING_SERVICE_SID:-}
+      TWILIO_CHANNEL: ${TWILIO_CHANNEL:-sms}
+      TWILIO_WHATSAPP_CONTENT_SID: ${TWILIO_WHATSAPP_CONTENT_SID:-}
+      SHIPSAARTHI_ADMIN_EMAIL: ${SHIPSAARTHI_ADMIN_EMAIL:-}
+      SHIPSAARTHI_ADMIN_PASSWORD: ${SHIPSAARTHI_ADMIN_PASSWORD:-}
+    volumes:
+      - shipsaarthi-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5002/api/health', timeout=3)"
+      interval: 20s
+      timeout: 5s
+      retries: 4
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "127.0.0.1:${SHIPSAARTHI_WEB_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  shipsaarthi-data:

@@ -1,0 +1,8 @@
+shipment_id,origin,destination,status,expected_delivery,actual_delivery
+SH001,Bengaluru,Mumbai,Delivered,2026-12-20,2026-12-20
+SH002,Delhi,Bengaluru,Delayed,2026-12-21,
+SH003,Chennai,Hyderabad,Delivered,2026-12-22,2026-12-23
+SH004,Mumbai,Pune,In Transit,2026-12-27,
+SH005,Kolkata,Delhi,Delayed,2026-12-23,
+SH006,Bengaluru,Chennai,Delivered,2026-12-24,2026-12-24
+SH007,Hyderabad,Mumbai,Delivered,2026-12-25,2026-12-25

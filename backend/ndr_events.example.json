@@ -1,0 +1,46 @@
+[
+  {
+    "ndr_id": "NDR-DEMO-001",
+    "awb": "AWB-DEMO-001",
+    "brand": "Example Store",
+    "reason_code": "CUSTOMER_NOT_REACHABLE",
+    "courier_remark": "Demo delivery attempt; recipient unavailable.",
+    "attempt_no": 1,
+    "attempted_at": "2026-12-26T10:00:00+05:30",
+    "payment_mode": "PREPAID",
+    "cod_amount": 0,
+    "customer": {
+      "name": "Demo Recipient One",
+      "phone": "0000000000",
+      "preferred_language": "en"
+    },
+    "address": {
+      "line1": "1 Example Road",
+      "landmark": "Demo Park",
+      "city": "Demo City",
+      "pincode": "000000"
+    }
+  },
+  {
+    "ndr_id": "NDR-DEMO-002",
+    "awb": "AWB-DEMO-002",
+    "brand": "Sample Goods",
+    "reason_code": "FUTURE_DELIVERY_REQUESTED",
+    "courier_remark": "Demo recipient requested another delivery day.",
+    "attempt_no": 1,
+    "attempted_at": "2026-12-26T13:30:00+05:30",
+    "payment_mode": "COD",
+    "cod_amount": 500,
+    "customer": {
+      "name": "Demo Recipient Two",
+      "phone": "0000000000",
+      "preferred_language": "en"
+    },
+    "address": {
+      "line1": "2 Sample Street",
+      "landmark": "Example Square",
+      "city": "Demo City",
+      "pincode": "000000"
+    }
+  }
+]

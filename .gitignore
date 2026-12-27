@@ -1,0 +1,41 @@
+# Environment files and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Local data
+backend/ndr_events.json
+backend/shipsaarthi.sqlite3*
+backend/uploads/
+backend/test_shipments.csv
+backend/uploaded_shipments.csv
+backend/*_backup.py
+data/
+*.log
+public_backup
+src/frontend/src/client_brief.md
+
+# Python environments and generated files
+.venv/
+.venv-*/
+**/.venv/
+**/.venv-*/
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Node dependencies and build output
+node_modules/
+**/node_modules/
+src/frontend/dist/
+src/frontend/.vite/
+
+# Local workspace and temporary files
+.vscode/
+public_backup/
+temp-setup/
